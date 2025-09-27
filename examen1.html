@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examen Unidad 1 - Mi Web Musical</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/css.css" rel="stylesheet">
+
+  <style>
+     /* ===== ESTILOS GENERALES ===== */
+    body {
+       background-color: #121212;
+       color: #fff;
+       font-family: 'Segoe UI', sans-serif;
+    }
+
+    h1, h2, h3 { font-family: 'Segoe UI', sans-serif; }
+    h1 { font-size: 2.5rem; font-weight: bold; margin-top: 20px; }
+    h2 { font-size: 2rem; margin-top: 30px; color: #f5f9fc; }
+    h3 { font-size: 1.5rem; color: #f4f6f8; margin-top: 20px; }
+    p { font-size: 1.1rem; line-height: 1.6; text-align: justify; }
+
+    .navbar-nav .nav-link { font-size: 1.1rem; font-weight: 500; }
+    .navbar { position: sticky; top: 0; z-index: 1000; }
+
+    /* ===== CARRUSEL ===== */
+    .carousel-inner {
+      background-color: #121212; 
+    }
+    .carousel-img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: contain; 
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+    .carousel-caption p { font-size: 1.2rem; }
+
+    /* ===== ESTILO DE OPCIONES DE EXAMEN ===== */
+    .exam-section input[type="radio"] { display: none; }
+    .exam-section label {
+      display: block;
+      padding: 10px 15px;
+      margin-bottom: 8px;
+      background-color: #363636;
+      border: 1px solid #242424;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #fff;
+    }
+    .exam-section input[type="radio"]:checked + label {
+      background-color: #2a2a2a;
+      color: #e0e0e0;
+      border-color: #444; 
+    }
+
+    #resultado { font-weight: bold; }
+
+    .unidad-info, .exam-section {
+      margin-top: 40px;
+      background-color: #1e1e1e; 
+      color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Música Impactante</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="examen1.html">Examen 1</a></li>
+        <li class="nav-item"><a class="nav-link" href="examen2.html">Examen 2</a></li>
+        <li class="nav-item"><a class="nav-link" href="examen3.html">Examen 3</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <div class="container">
+
+ <!-- ===== CARRUSEL ===== -->
+<div id="mainCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="img/img1.jpg" class="d-block w-100 carousel-img" alt="Rosalía - Motomami">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Hit Me Hard And Soft - Billie Eilish</h2>
+        <p>Experimental y emocional, con producción minimalista que atrapa</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img2.jpg" class="d-block w-100 carousel-img" alt="SZA - SOS">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Cowboy Carter - Beyoncé</h2>
+        <p>Innovación y poder en cada beat</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img3.jpg" class="d-block w-100 carousel-img" alt="Beyoncé - Cowboy Carter">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Ruby - Jennie</h2>
+        <p>Pop y R&B fusionados con estilo sofisticado y poderoso</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img4.jpg" class="d-block w-100 carousel-img" alt="Estudio de Producción">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Grasa - Nathy Peluso</h2>
+        <p>Explosiva y atrevida, producción que mezcla géneros y energía pura</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img5.jpg" class="d-block w-100 carousel-img" alt="Concierto en Vivo">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Superache - Conan Gray</h2>
+        <p>Un sonido crudo y emocional que impacta a todos</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img6.jpg" class="d-block w-100 carousel-img" alt="Concierto en Vivo">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Silence Between Songs - Madison Beer</h2>
+        <p>Balada moderna que muestra sensibilidad y producción impecable</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img7.jpg" class="d-block w-100 carousel-img" alt="Concierto en Vivo">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Ctrl - SZA</h2>
+        <p>Un viaje emocional que conecta con millones de oyentes</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img8.jpg" class="d-block w-100 carousel-img" alt="Concierto en Vivo">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>SOS - SZA</h2>
+        <p>Cómo el sonido y la emoción conectan con millones</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img9.jpg" class="d-block w-100 carousel-img" alt="Concierto en Vivo">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Wishbone - Conan Gray</h2>
+        <p>Pop moderno que combina vulnerabilidad y energía</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img10.jpg" class="d-block w-100 carousel-img" alt="Concierto en Vivo">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Motomami - Rosalía</h2>
+        <p>Producción que rompe esquemas y mueve masas</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="img/img11.jpg" class="d-block w-100 carousel-img" alt="Concierto en Vivo">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Orquídeas - Kali Uchis</h2>
+        <p>Sofisticada y sensual, mezcla R&B y soul con producción elegante</p>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+    <!-- ===== UNIDAD 1 ===== -->
+    <div class="unidad-info" id="unidad1">
+      <h2>Unidad 1: Géneros Musicales y Tendencias</h2>
+      <p>
+        La música refleja la diversidad cultural, social y tecnológica de cada época. Existen múltiples géneros musicales, 
+        cada uno con características únicas, historia y subgéneros que influyen en la forma en que percibimos la música. 
+        Entre los géneros más populares encontramos: pop, rock, hip hop, R&B, jazz, blues, música electrónica, reggaetón, 
+        música latina, música clásica y country. Cada uno aporta elementos rítmicos, melódicos y armónicos propios.
+      </p>
+      <p>
+        El pop se caracteriza por melodías pegajosas, producción comercial y fácil accesibilidad para el público. El rock se distingue 
+        por el uso de guitarras eléctricas, batería intensa y letras que expresan emociones, crítica social o rebeldía. 
+        El hip hop y el rap se enfocan en la lírica, rimas y ritmos urbanos, incluyendo subgéneros como trap y gangsta rap.
+      </p>
+      <p>
+        El R&B combina influencias del soul, funk y pop, destacando por la calidad vocal y arreglos sofisticados. La música electrónica 
+        utiliza sintetizadores, samplers y efectos digitales para crear sonidos innovadores que abarcan house, techno, trance y más.
+      </p>
+      <p>
+        El jazz se distingue por la improvisación, armonías complejas y ritmos sincopados. El blues transmite emociones profundas, 
+        mientras que la música clásica representa un patrimonio histórico con estructuras formales y técnicas instrumentales.
+      </p>
+      <p>
+        Las tendencias actuales muestran una fusión constante entre géneros: pop urbano, reggaetón, trap latino, indie pop y más. 
+        Plataformas digitales han globalizado la música, permitiendo que artistas de diferentes regiones se conecten con públicos internacionales.
+      </p>
+      <p>
+        Analizar géneros musicales y tendencias permite entender cómo la tecnología, la sociedad y la cultura influyen en la creación musical, 
+        promoviendo la apreciación artística y la capacidad crítica frente a la música contemporánea.
+      </p>
+    </div>
+
+    <!-- ===== EXAMEN ===== -->
+    <div class="exam-section" id="examen">
+      <h2>Examen Unidad 1</h2>
+      <form id="examForm">
+
+        <!-- ===== PREGUNTA 1 ===== -->
+        <h3>1. ¿Cuál es la característica principal del género pop?</h3>
+        <div>
+          <input type="radio" id="q1a" name="q1" value="0"><label for="q1a">Letras complejas y improvisación</label>
+          <input type="radio" id="q1b" name="q1" value="1"><label for="q1b">Melodías pegajosas y estructura simple</label>
+          <input type="radio" id="q1c" name="q1" value="0"><label for="q1c">Uso exclusivo de instrumentos acústicos</label>
+        </div>
+
+        <!-- ===== PREGUNTA 2 ===== -->
+        <h3>2. El hip hop se caracteriza por:</h3>
+        <div>
+          <input type="radio" id="q2a" name="q2" value="1"><label for="q2a">Ritmo y lírica urbana</label>
+          <input type="radio" id="q2b" name="q2" value="0"><label for="q2b">Exclusivamente baladas románticas</label>
+          <input type="radio" id="q2c" name="q2" value="0"><label for="q2c">Improvisación instrumental clásica</label>
+        </div>
+
+        <!-- ===== PREGUNTA 3 ===== -->
+        <h3>3. ¿Cuál de estos géneros utiliza mayormente sintetizadores y producción digital?</h3>
+        <div>
+          <input type="radio" id="q3a" name="q3" value="1"><label for="q3a">Música electrónica</label>
+          <input type="radio" id="q3b" name="q3" value="0"><label for="q3b">Blues</label>
+          <input type="radio" id="q3c" name="q3" value="0"><label for="q3c">Jazz</label>
+        </div>
+
+        <!-- ===== PREGUNTA 4 ===== -->
+        <h3>4. El R&B combina elementos de:</h3>
+        <div>
+          <input type="radio" id="q4a" name="q4" value="0"><label for="q4a">Rock y country</label>
+          <input type="radio" id="q4b" name="q4" value="1"><label for="q4b">Soul y pop</label>
+          <input type="radio" id="q4c" name="q4" value="0"><label for="q4c">Reggaetón y trap</label>
+        </div>
+
+        <!-- ===== PREGUNTA 5 ===== -->
+        <h3>5. ¿Qué género se caracteriza por la improvisación y armonías complejas?</h3>
+        <div>
+          <input type="radio" id="q5a" name="q5" value="1"><label for="q5a">Jazz</label>
+          <input type="radio" id="q5b" name="q5" value="0"><label for="q5b">Pop</label>
+          <input type="radio" id="q5c" name="q5" value="0"><label for="q5c">Country</label>
+        </div>
+
+        <!-- ===== PREGUNTA 6 ===== -->
+        <h3>6. El blues se destaca por:</h3>
+        <div>
+          <input type="radio" id="q6a" name="q6" value="1"><label for="q6a">Transmitir emociones profundas con estructuras simples</label>
+          <input type="radio" id="q6b" name="q6" value="0"><label for="q6b">Letras sobre ciencia ficción</label>
+          <input type="radio" id="q6c" name="q6" value="0"><label for="q6c">Uso de sintetizadores exclusivamente</label>
+        </div>
+
+        <!-- ===== PREGUNTA 7 ===== -->
+        <h3>7. Una tendencia actual en la música es:</h3>
+        <div>
+          <input type="radio" id="q7a" name="q7" value="1"><label for="q7a">Fusión de géneros y globalización musical</label>
+          <input type="radio" id="q7b" name="q7" value="0"><label for="q7b">Mantener géneros estrictamente separados</label>
+          <input type="radio" id="q7c" name="q7" value="0"><label for="q7c">Evitar el uso de plataformas digitales</label>
+        </div>
+
+        <!-- ===== PREGUNTA 8 ===== -->
+        <h3>8. El reggaetón y el trap latino son ejemplos de:</h3>
+        <div>
+          <input type="radio" id="q8a" name="q8" value="1"><label for="q8a">Fusión de géneros urbanos</label>
+          <input type="radio" id="q8b" name="q8" value="0"><label for="q8b">Música clásica</label>
+          <input type="radio" id="q8c" name="q8" value="0"><label for="q8c">Jazz tradicional</label>
+        </div>
+
+        <!-- ===== PREGUNTA 9 ===== -->
+        <h3>9. La música refleja:</h3>
+        <div>
+          <input type="radio" id="q9a" name="q9" value="1"><label for="q9a">Movimientos sociales, identidad cultural y emociones</label>
+          <input type="radio" id="q9b" name="q9" value="0"><label for="q9b">Solo entretenimiento sin contexto cultural</label>
+          <input type="radio" id="q9c" name="q9" value="0"><label for="q9c">Exclusivamente educación académica</label>
+        </div>
+
+        <!-- ===== PREGUNTA 10 ===== -->
+        <h3>10. ¿Qué permite conocer el estudio de géneros musicales y tendencias?</h3>
+        <div>
+          <input type="radio" id="q10a" name="q10" value="1"><label for="q10a">Analizar la diversidad artística y la influencia cultural</label>
+          <input type="radio" id="q10b" name="q10" value="0"><label for="q10b">Solo aprender nombres de artistas</label>
+          <input type="radio" id="q10c" name="q10" value="0"><label for="q10c">Identificar únicamente instrumentos musicales</label>
+        </div>
+
+        <button type="button" class="btn btn-primary mt-3" onclick="calcularExamen()">Calificar Examen</button>
+      </form>
+
+      <div id="resultado" class="mt-3 alert alert-success alert-dismissible fade show" style="display:none;">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/scripts.js"></script>
+  <script>
+    function calcularExamen() {
+      let total = 10;
+      let puntos = 0;
+      for(let i=1;i<=10;i++){
+        let radios = document.getElementsByName('q'+i);
+        for(let r of radios){
+          if(r.checked && r.value == "1"){
+            puntos++;
+          }
+        }
+      }
+      let porcentaje = (puntos/total)*100;
+      let resultado = document.getElementById('resultado');
+      resultado.style.display = 'block';
+      resultado.innerHTML = 'Tu calificación: ' + puntos + '/' + total + ' (' + porcentaje + '%)' +
+        '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
+    }
+  </script>
+
+</body>
+</html>
